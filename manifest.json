@@ -1,13 +1,24 @@
-
 {
   "name": "SPRINT Performance",
   "short_name": "SPRINT",
-  "description": "Personal Sprint Performance Tracker",
+  "description": "Sprint Training and Performance Tracker",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#101010",
   "theme_color": "#101010",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
