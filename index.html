@@ -5,15 +5,72 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
   <title>Sprint Training</title>
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 24px;
+    }
+    input, button {
+      font-size: 18px;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    button {
+      background: #38bdf8;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body style="background:#101827;color:white;
-             font-family:Arial;padding:24px">
+<body>
   <h1>🏃 Sprint Training</h1>
   <h2>Daily Check-in</h2>
-  <label for="sleep">Hoeveel ure het jy geslaap?</label>
-  <p>
-    <input id="sleep" type="number"
-           min="0" max="24" step="0.5">
-  </p>
+
+  <form id="checkin">
+    <label for="sleep">
+      Hoeveel ure het jy geslaap?
+    </label>
+    <p>
+      <input id="sleep" type="number"
+             min="0" max="24" step="0.5"
+             placeholder="Ure" required>
+    </p>
+    <button type="submit">Save Check-in</button>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <script>
+    const form = document.getElementById("checkin");
+    const sleep = document.getElementById("sleep");
+    const status = document.getElementById("status");
+
+    const today = new Date();
+    const date = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const key = "sprint-checkin-" + date;
+
+    try {
+      sleep.value = localStorage.getItem(key) ?? "";
+    } catch (error) {
+      status.textContent = "Berging is nie beskikbaar nie.";
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      try {
+        localStorage.setItem(key, sleep.value);
+        status.textContent = "Check-in gestoor vir " + date + "!";
+      } catch (error) {
+        status.textContent = "Kon nie stoor nie.";
+      }
+    });
+  </script>
 </body>
 </html>
