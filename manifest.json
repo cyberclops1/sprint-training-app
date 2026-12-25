@@ -1,0 +1,13 @@
+
+{
+  "name": "SPRINT Performance",
+  "short_name": "SPRINT",
+  "description": "Personal Sprint Performance Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": []
+}
