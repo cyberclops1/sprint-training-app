@@ -20,4 +20,10 @@ let best=$('bests');best.replaceChildren();for(let dist of ['10 m','20 m','30 m'
 let pv=$('planView');pv.replaceChildren();let plan=db.plans.find(x=>x.date===$('planDate').value);if(plan)line(pv,'Gestoorde plan: '+plan.focus+'\n'+plan.details);let r=$('results');r.replaceChildren();for(let t of [...db.times].sort((a,b)=>b.date.localeCompare(a.date)))line(r,`${t.date} • ${t.distance} • ${t.seconds} s\n${t.method||'Metode nie ingevul nie'}\n${t.tech||''}`);if(!db.times.length)line(r,'Nog geen toetsresultate nie.');let h=$('entries');h.replaceChildren();let all=[...db.checks.map(x=>({date:x.date,text:`Check-in: ${x.sleep} h slaap, kwaliteit ${x.quality}/5, energie ${x.energy}/5, seer ${x.soreness}/10, pyn ${x.pain}/10\n${x.location||''} ${x.notes||''}`})),...db.plans.map(x=>({date:x.date,text:'Plan: '+x.focus+'\n'+x.details})),...db.logs.map(x=>({date:x.date,text:`Voltooide sessie: ${x.details}\nInspanning: ${x.effort}/10`})),...db.times.map(x=>({date:x.date,text:`Toets: ${x.distance} ${x.seconds} s`}))];for(let x of all.sort((a,b)=>b.date.localeCompare(a.date)))line(h,x.date+'\n'+x.text);if(!all.length)line(h,'Nog geen geskiedenis nie.')}
 $('planDate').onchange=render;$('export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sprint-backup-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v||!Object.keys(db).every(k=>Array.isArray(v[k])))throw Error();if(!confirm('Voeg backup by? Check-ins en planne op dieselfde datum sal vervang word.'))return;for(let k of Object.keys(db)){for(let x of v[k]){if(!x||typeof x.date!=='string')continue;if(k==='checks'||k==='plans'){db[k]=db[k].filter(y=>y.date!==x.date);db[k].push(x)}else if(!x.id||!db[k].some(y=>y.id===x.id))db[k].push(x)}}save('Backup ingevoer.');loadCheck()}catch(err){$('status').textContent='Ongeldige backup-lêer.'}finally{e.target.value=''}};show('home');
-</script></body></html>
+</script></body></html><link rel="manifest" href="./manifest.json">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+</script>
